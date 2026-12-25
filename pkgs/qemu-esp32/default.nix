@@ -66,6 +66,12 @@
         "--enable-slirp"
       ];
 
+      # Don't inherit nixpkgs' patches: they target the qemu version packaged by
+      # nixpkgs (11.x) and features this build doesn't include (guest agent, macOS
+      # entitlements, the i386 target, tests), and may not even apply to the 9.2.2
+      # tree the Espressif fork is based on.
+      patches = [ ];
+
       buildInputs = buildInputs ++ [
         libgcrypt
       ];
