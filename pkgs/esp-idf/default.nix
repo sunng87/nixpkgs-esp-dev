@@ -20,6 +20,11 @@
   makeWrapper,
   callPackage,
 
+  # Python for the ESP-IDF tools environment. ESP-IDF 5.5 requires Python >= 3.9, and
+  # the prebuilt GDB it pins only ships Python-enabled builds for 3.8 to 3.13: with a
+  # newer Python it silently falls back to a build without Python support (breaking
+  # the `freertos_gdb` extensions). The overlay therefore passes `python313` instead
+  # of nixpkgs' default `python3` (3.14 since nixpkgs 26.11).
   python3,
 
   # Tools for using ESP-IDF.

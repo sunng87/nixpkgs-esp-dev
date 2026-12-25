@@ -1,5 +1,7 @@
 final: prev: let
-  esp-idf-full = prev.callPackage ./pkgs/esp-idf { };
+  # Python 3.13 instead of nixpkgs' default `python3` (3.14), see the comment on the
+  # `python3` argument in ./pkgs/esp-idf/default.nix.
+  esp-idf-full = prev.callPackage ./pkgs/esp-idf { python3 = prev.python313; };
 
   esp-idf-xtensa = esp-idf-full.override {
     toolsToInclude = [
