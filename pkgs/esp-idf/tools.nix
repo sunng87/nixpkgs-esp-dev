@@ -98,8 +98,8 @@ let
         inherit url sha256;
       };
 
-      nativeBuildInputs = [ makeWrapper ] ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-      buildInputs = lib.optionals stdenv.isLinux runtimeDeps;
+      nativeBuildInputs = [ makeWrapper ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+      buildInputs = lib.optionals stdenv.hostPlatform.isLinux runtimeDeps;
 
       # Configure autoPatchelfHook to ignore missing Python libraries that aren't available
       autoPatchelfIgnoreMissingDeps = [
@@ -110,7 +110,7 @@ let
         "libpython3.6.so.1.0"
       ];
 
-      phases = [ "unpackPhase" "installPhase" ] ++ lib.optionals stdenv.isLinux [ "fixupPhase" ];
+      phases = [ "unpackPhase" "installPhase" ] ++ lib.optionals stdenv.hostPlatform.isLinux [ "fixupPhase" ];
 
       setSourceRoot = ''sourceRoot=$(echo ./${lib.strings.replicate stripContainerDirs "*/"})'';
 
