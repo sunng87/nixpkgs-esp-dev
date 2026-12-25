@@ -14,9 +14,9 @@
 , glibc
 , ncurses5
 , python3
-, python310
 , python311
 , python312
+, python313
 , libxml2_13
 }:
 
@@ -29,7 +29,13 @@ let
     "aarch64-darwin" = "macos-arm64";
   };
 
-  # Common runtime dependencies for ELF binaries
+  # Common runtime dependencies for ELF binaries.
+  #
+  # The prebuilt GDB ships one executable per Python minor version (eg.
+  # `xtensa-esp-elf-gdb-3.13`), each linked against the matching `libpython`.
+  # Provide the versions of Python that nixpkgs still ships (the default
+  # `python3` plus the explicit ones); the remaining ones are listed in
+  # `autoPatchelfIgnoreMissingDeps` below.
   commonRuntimeDeps = [
     glibc
     stdenv.cc.cc.lib
@@ -38,9 +44,9 @@ let
     libusb1
     udev
     python3
-    python310
     python311
     python312
+    python313
     libxml2_13
   ];
 
@@ -101,9 +107,11 @@ let
       nativeBuildInputs = [ makeWrapper ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
       buildInputs = lib.optionals stdenv.hostPlatform.isLinux runtimeDeps;
 
-      # Configure autoPatchelfHook to ignore missing Python libraries that aren't available
+      # Configure autoPatchelfHook to ignore missing Python libraries for Python
+      # versions that nixpkgs no longer provides (the GDB executables built for
+      # them are never selected at runtime).
       autoPatchelfIgnoreMissingDeps = [
-        "libpython3.13.so.1.0"
+        "libpython3.10.so.1.0"
         "libpython3.9.so.1.0"
         "libpython3.8.so.1.0"
         "libpython3.7.so.1.0"
